@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Shut Up - 以噪制噪</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 模式切换按钮 -->
+        <button class="toggle-waves-btn" id="toggleWavesBtn" title="显示/隐藏波形">
+            <span class="icon">👁</span>
+        </button>
+
+        <!-- 标题区域 -->
+        <header class="header">
+            <div class="logo">
+                <span class="emoji">🤫</span>
+                <h1>Shut Up!</h1>
+            </div>
+            <p class="subtitle">以噪制噪，让噪音闭嘴</p>
+        </header>
+
+        <!-- 控制面板 -->
+        <div class="control-panel">
+            <!-- 反击强度选择 -->
+            <div class="intensity-section">
+                <span class="label">反击程度：</span>
+                <div class="intensity-buttons">
+                    <button class="intensity-btn" data-intensity="low">轻柔</button>
+                    <button class="intensity-btn active" data-intensity="medium">平衡</button>
+                    <button class="intensity-btn" data-intensity="high">激烈</button>
+                    <button class="intensity-btn" data-intensity="extreme">超能量</button>
+                </div>
+            </div>
+
+            <!-- 模式选择 -->
+            <div class="mode-section">
+                <span class="label">反击模式：</span>
+                <div class="mode-buttons">
+                    <button class="mode-btn active" data-mode="1">
+                        <span class="mode-number">1</span>
+                        <span class="mode-name">延迟回放</span>
+                    </button>
+                    <button class="mode-btn" data-mode="2">
+                        <span class="mode-number">2</span>
+                        <span class="mode-name">声波抵消</span>
+                    </button>
+                    <button class="mode-btn" data-mode="3">
+                        <span class="mode-number">3</span>
+                        <span class="mode-name">干扰音频</span>
+                    </button>
+                    <button class="mode-btn" data-mode="4">
+                        <span class="mode-number">4</span>
+                        <span class="mode-name">高频刺耳</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 开始/停止按钮 -->
+            <div class="action-section">
+                <button class="start-btn" id="startBtn">
+                    <span class="btn-icon">🎤</span>
+                    <span class="btn-text">开始反击</span>
+                </button>
+                <button class="stop-btn hidden" id="stopBtn">
+                    <span class="btn-icon">⏹</span>
+                    <span class="btn-text">停止</span>
+                </button>
+            </div>
+
+            <!-- 状态指示器 -->
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-dot"></span>
+                <span class="status-text">就绪</span>
+            </div>
+        </div>
+
+        <!-- 波形显示区域 -->
+        <div class="waveform-container" id="waveformContainer">
+            <!-- 输入波形 -->
+            <div class="waveform-box">
+                <div class="waveform-header">
+                    <span class="waveform-label">输入</span>
+                    <span class="waveform-icon">📥</span>
+                </div>
+                <canvas id="inputCanvas" class="waveform-canvas"></canvas>
+            </div>
+
+            <!-- 输出波形 -->
+            <div class="waveform-box">
+                <div class="waveform-header">
+                    <span class="waveform-label">输出</span>
+                    <span class="waveform-icon">📤</span>
+                </div>
+                <canvas id="outputCanvas" class="waveform-canvas"></canvas>
+            </div>
+        </div>
+
+        <!-- 错误提示 -->
+        <div class="error-message hidden" id="errorMessage"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
